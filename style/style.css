@@ -1,0 +1,85 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    background: #222;
+    font-family: 'Bonbon', cursive;
+    font-weight: bold;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100vh;
+    overflow: hidden;
+    background-image: linear-gradient(to right, #ffffff50, #00000000, #ffffff50), linear-gradient(to bottom, #adc1e6, #9cc8bb, #c7e06b, #ffd700);
+}
+
+#player {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-image: url('../images/basket.png');
+}
+
+@keyframes fall {
+    25% {
+        transform: translateX(-1rem);
+    }
+    75% {
+        transform: translateX(1rem);
+    }
+    100% {
+        rotate: 360deg;
+    }
+}
+.item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url('../images/gingerbreadman.png');
+}
+
+#player, .item {
+    background-position: 0 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+@keyframes increaseScore {
+    from {
+        scale: 1.5;
+        color: #ffd700;
+    }
+}
+@keyframes decreaseScore {
+    from {
+        scale: 1.5;
+        color: #ff5900;
+    }
+}
+@keyframes idle {
+    25% {
+        rotate: -10deg;
+    }
+    75% {
+        rotate: 10deg;
+    }
+}
+#scoreOutput {
+    animation: idle linear infinite 2s;
+    scale: 1;
+    rotate: 0;
+    color: #fff;
+    font-size: 1.5rem;
+    text-shadow: 0 0 1em #2b2591;
+    width: 100%;
+    text-align: center;
+    margin-top: 5rem;
+    user-select: none;
+    -moz-user-select: none;
+}
